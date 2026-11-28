@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cloneos-module",
+    "crates/cloneos-mmu",
+    "crates/cloneos-llm",
+    "crates/cloneos-guest",
+    "crates/cloneos-traps",
+    "crates/cloneos-drivers-api",
+    "crates/cloneos-sandbox",
+    "crates/cloneos-kernel",
+    "crates/cloneos-tui",
+    "crates/cloneos-bench",
+    "crates/cloneos-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/prairie-meow/CloneOS"
+homepage = "https://prairie-meow.github.io/CloneOS/"
+authors = ["CloneOS Contributors"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+tokio = { version = "1.43", features = ["full"] }
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+sha2 = "0.10"
+hex = "0.4"
+regex = "1.11"
+clap = { version = "4.5", features = ["derive", "env"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls", "stream"] }
+flate2 = "1.0"
+csv = "1.3"
+byteorder = "1.5"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff"] }
+ratatui = "0.29"
+crossterm = "0.28"
+tempfile = "3.15"
+walkdir = "2.5"
+parking_lot = "0.12"
+
+# Internal workspace crates
+cloneos-module = { path = "crates/cloneos-module" }
+cloneos-mmu = { path = "crates/cloneos-mmu" }
+cloneos-llm = { path = "crates/cloneos-llm" }
+cloneos-guest = { path = "crates/cloneos-guest" }
+cloneos-traps = { path = "crates/cloneos-traps" }
+cloneos-drivers-api = { path = "crates/cloneos-drivers-api" }
+cloneos-sandbox = { path = "crates/cloneos-sandbox" }
+cloneos-kernel = { path = "crates/cloneos-kernel" }
+cloneos-tui = { path = "crates/cloneos-tui" }
+cloneos-bench = { path = "crates/cloneos-bench" }

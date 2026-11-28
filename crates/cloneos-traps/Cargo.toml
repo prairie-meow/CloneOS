@@ -1,0 +1,19 @@
+[package]
+name = "cloneos-traps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+csv.workspace = true
+sha2.workspace = true
+hex.workspace = true
+cloneos-module.workspace = true
+cloneos-guest.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,8 @@
+id = "ssd_bionty_core"
+name = "Bionty Core Ontology & Gene Dictionary"
+version = "2026.11"
+mount_point = "/mnt/db/bionty-core"
+estimated_size_mb = 148
+formats = ["parquet"]
+entities = ["HGNC", "Ensembl_GRCh38", "UniProt_SwissProt_IDs", "NCBI_Taxonomy", "CellOntology"]
+description = "Offline gene symbol, Ensembl version stripper, species casing, and ontology lookup tables"

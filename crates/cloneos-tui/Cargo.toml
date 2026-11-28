@@ -1,0 +1,13 @@
+[package]
+name = "cloneos-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+ratatui.workspace = true
+crossterm.workspace = true
+serde_json.workspace = true
+cloneos-module.workspace = true
+cloneos-kernel.workspace = true

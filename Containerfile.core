@@ -1,0 +1,47 @@
+# syntax=docker/dockerfile:1
+# CloneOS Slim Core Bio-OS Image (4-6GB target)
+# Registry: ghcr.io/prairie-meow/cloneos-core:latest
+
+FROM rust:1.85-bookworm AS guest-builder
+RUN apt-get update && apt-get install -y --no-install-recommends musl-tools && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY Cargo.toml ./
+COPY crates/ ./crates/
+RUN rustup target add x86_64-unknown-linux-musl && \
+    cargo build --release --target x86_64-unknown-linux-musl -p cloneos-guest && \
+    cp target/x86_64-unknown-linux-musl/release/cloneos-guest /tmp/cloneos-guest
+
+FROM ghcr.io/prefix-dev/pixi:0.41.4-bookworm-slim AS pixi-builder
+WORKDIR /opt/pixi
+COPY pixi.toml ./
+RUN pixi install --all && pixi clean cache -y
+
+FROM debian:bookworm-slim
+LABEL org.opencontainers.image.source="https://github.com/prairie-meow/CloneOS"
+LABEL org.opencontainers.image.description="CloneOS Slim Core Bio-Agent Microkernel Userland"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    tini \
+    procps \
+    jq \
+    ripgrep \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Immutable Pixi multi-omics userland environments (:ro at runtime)
+COPY --from=pixi-builder /opt/pixi /opt/pixi
+# Static musl CloneOS Guest Bio-ACI binary
+COPY --from=guest-builder /tmp/cloneos-guest /usr/local/bin/cloneos
+
+# Standard CloneOS FHS mountpoints (using /run/cloneos/proc rather than kernel procfs /proc)
+RUN useradd -m -u 10001 -s /bin/bash cloneagent && \
+    mkdir -p /data/input /mnt/db /run/cloneos/proc /workspace && \
+    chown -R cloneagent:cloneagent /workspace /run/cloneos
+
+ENV PATH="/usr/local/bin:/opt/pixi/.pixi/envs/genomics/bin:/opt/pixi/.pixi/envs/omics-py/bin:/opt/pixi/.pixi/envs/bioc-r/bin:/opt/pixi/.pixi/envs/chem/bin:${PATH}"
+USER cloneagent
+WORKDIR /workspace
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["/bin/bash"]

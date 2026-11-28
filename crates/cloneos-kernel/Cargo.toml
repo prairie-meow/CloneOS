@@ -1,0 +1,23 @@
+[package]
+name = "cloneos-kernel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+walkdir.workspace = true
+cloneos-module.workspace = true
+cloneos-mmu.workspace = true
+cloneos-llm.workspace = true
+cloneos-guest.workspace = true
+cloneos-traps.workspace = true
+cloneos-drivers-api.workspace = true
+cloneos-sandbox.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

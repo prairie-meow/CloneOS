@@ -1,0 +1,40 @@
+# CloneOS Universal Open-Discovery Profile (Real-World Research)
+name = "open-discovery"
+description = "Unlocks OpenAlex, EuropePMC/PubMed, ChEMBL, and all Bio-API NICs alongside full CloneOS verification"
+firewall_mode = "open-discovery"
+
+enabled_modules = [
+    "sched_cow_clone",
+    "mmu_sawtooth",
+    "vfs_bio_aci",
+    "ssd_bionty_core",
+    "ssd_mash_refseq",
+    "ssd_swissprot",
+    "ssd_hocomoco_human",
+    "nic_openalex",
+    "nic_europepmc",
+    "nic_blast",
+    "nic_ncbi",
+    "nic_ensembl",
+    "nic_uniprot",
+    "nic_mygene",
+    "nic_pdb",
+    "nic_enrichr",
+    "nic_ucsc",
+    "nic_chembl",
+    "nic_opentargets",
+    "fw_open",
+    "trap_coord",
+    "trap_matrix",
+    "trap_drop",
+    "trap_stat",
+    "trap_prov",
+    "trap_fmt",
+    "auditor_blind",
+]
+
+disabled_modules = [
+    "sched_single",
+    "mmu_passthrough",
+    "fw_biomystery",
+]

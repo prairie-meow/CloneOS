@@ -1,0 +1,39 @@
+# CloneOS Minimal Baseline Profile (Ablation Stage 0)
+name = "minimal"
+description = "Single worker, passthrough MMU, no BioFault traps or Blind Auditor (vanilla baseline)"
+firewall_mode = "benchmark-biomystery"
+
+enabled_modules = [
+    "sched_single",
+    "mmu_passthrough",
+    "fw_biomystery",
+]
+
+disabled_modules = [
+    "sched_cow_clone",
+    "mmu_sawtooth",
+    "vfs_bio_aci",
+    "ssd_bionty_core",
+    "ssd_mash_refseq",
+    "ssd_swissprot",
+    "ssd_hocomoco_human",
+    "nic_blast",
+    "nic_ncbi",
+    "nic_ensembl",
+    "nic_uniprot",
+    "nic_mygene",
+    "nic_pdb",
+    "nic_enrichr",
+    "nic_ucsc",
+    "nic_opentargets",
+    "nic_openalex",
+    "nic_europepmc",
+    "nic_chembl",
+    "trap_coord",
+    "trap_matrix",
+    "trap_drop",
+    "trap_stat",
+    "trap_prov",
+    "trap_fmt",
+    "auditor_blind",
+]

@@ -1,0 +1,11 @@
+# Source: HOCOMOCO v11 CORE HUMAN non-redundant mononucleotide PFM collection
+# Citation: Kulakovskiy et al., Nucleic Acids Research 2018 (DOI: 10.1093/nar/gkx1106)
+# Download: https://hocomoco11.autosome.org/final_bundle/hocomoco11/core/HUMAN/mono/HOCOMOCOv11_core_HUMAN_mono_jaspar_format.txt
+id = "ssd_hocomoco_human"
+name = "HOCOMOCO v11 Core Human TF Motif Library (401 PWMs)"
+version = "11.0"
+mount_point = "/mnt/db/hocomoco-human"
+estimated_size_mb = 1
+formats = ["jaspar_pfm"]
+entities = ["Human_TF_PFMs", "HOCOMOCOv11_CORE"]
+description = "Curated 401 human core transcription factor binding PFM models (header >TF_HUMAN.H11MO.* followed by 4 tab-separated A/C/G/T count rows) for unbiased motif enrichment"

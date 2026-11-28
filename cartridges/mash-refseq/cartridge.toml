@@ -1,0 +1,8 @@
+id = "ssd_mash_refseq"
+name = "Mash RefSeq Viral/Prokaryote/Model-Organism Sketches"
+version = "2026.11"
+mount_point = "/mnt/db/mash-refseq"
+estimated_size_mb = 195
+formats = ["msh"]
+entities = ["RefSeq_Viral", "RefSeq_Bacteria_Rep", "Model_Eukaryotes"]
+description = "2-second k-mer MinHash species & contamination identification for anonymized sequencing reads"

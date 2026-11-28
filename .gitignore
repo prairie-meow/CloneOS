@@ -1,0 +1,11 @@
+/target/
+**/*.rs.bk
+.DS_Store
+.env
+.cloneos/
+/dist/
+/datasets/
+*.swp
+*.swo
+/tmp/
+/.agents/

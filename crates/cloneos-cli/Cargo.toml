@@ -1,0 +1,27 @@
+[package]
+name = "cloneos-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cloneos"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+cloneos-module.workspace = true
+cloneos-mmu.workspace = true
+cloneos-llm.workspace = true
+cloneos-guest.workspace = true
+cloneos-traps.workspace = true
+cloneos-drivers-api.workspace = true
+cloneos-sandbox.workspace = true
+cloneos-kernel.workspace = true
+cloneos-tui.workspace = true
+cloneos-bench.workspace = true

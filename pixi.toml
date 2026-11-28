@@ -1,0 +1,49 @@
+[project]
+name = "cloneos-userland"
+version = "0.1.0"
+description = "Isolated multi-omics user-space environments for CloneOS Worker processes"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+
+[feature.genomics.dependencies]
+samtools = ">=1.20"
+bcftools = ">=1.20"
+bedtools = ">=2.31"
+minimap2 = ">=2.28"
+seqkit = ">=2.8"
+blast = ">=2.16"
+diamond = ">=2.1"
+mash = ">=2.3"
+
+[feature.omics-py.dependencies]
+numpy = ">=1.26"
+pandas = ">=2.2"
+polars = ">=1.12"
+scipy = ">=1.14"
+statsmodels = ">=0.14"
+scikit-learn = ">=1.5"
+anndata = ">=0.11"
+scanpy = ">=1.10"
+pydeseq2 = ">=0.4"
+biopython = ">=1.84"
+pysam = ">=0.22"
+matplotlib-base = ">=3.9"
+
+[feature.bioc-r.dependencies]
+r-base = "4.4.*"
+r-seurat = ">=5.0"
+bioconductor-deseq2 = ">=1.44"
+bioconductor-edger = ">=4.2"
+r-dplyr = ">=1.1"
+
+[feature.chem.dependencies]
+rdkit = ">=2024.09"
+
+[environments]
+genomics = { features = ["genomics"], solve-group = "genomics" }
+omics-py = { features = ["omics-py"], solve-group = "omics-py" }
+bioc-r = { features = ["bioc-r"], solve-group = "bioc-r" }
+chem = { features = ["chem"], solve-group = "chem" }

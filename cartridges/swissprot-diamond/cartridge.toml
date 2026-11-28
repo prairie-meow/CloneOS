@@ -1,0 +1,8 @@
+id = "ssd_swissprot"
+name = "UniProtKB/Swiss-Prot Diamond Protein Index"
+version = "2026.11"
+mount_point = "/mnt/db/swissprot-diamond"
+estimated_size_mb = 245
+formats = ["dmnd", "fasta.gz"]
+entities = ["SwissProt_Curated_570k"]
+description = "Sub-3-second local protein homology & domain search without remote BLAST timeouts"
